@@ -49,7 +49,22 @@
 	"short_name": "Symbolic Memory Abstractions",
 	"conf": "POPL",
 	"year": 2027,
-	"exclude": true
+	"exclude": false
+    },
+    "byoo": {
+	"title": "Bring Your Own Objective: Inter-operability of Network Objectives in Datacenters",
+	"authors": "Sanjoli Narang, Anup Agarwal, Venkat Arun, Manya Ghobadi",
+	"short_name": "BYOO",
+	"conf": "USENIX NSDI",
+	"year": 2027,
+	"url": "https://arxiv.org/pdf/2602.10252"
+    },
+    "tardis": {
+	"title": "TARDIS: Online Temporal Relationship Sketch for Systems Control",
+	"authors": "Jiayi Chen, Aryan Khatri, Dimitrios Christou, Dimitrios Christou, Dimitrios Christou, Haoyu Li, Nihal Sharma, Saarth Deshpande, Venkat Arun, Aditya Akella, Sanjay Shakkottai, Shuchi Chawla",
+	"short_name": "tardis",
+	"conf": "USENIX NSDI",
+	"year": 2027
     },
     "frcc": {
         "title": "FRCC: Towards Provably Fair and Robust Congestion Control",
@@ -84,14 +99,6 @@
         "conf": "arXiv",
         "year": 2025,
         "url": "https://arxiv.org/pdf/2503.00714"
-    },
-    "byoo": {
-	"title": "Bring Your Own Objective: Inter-operability of Network Objectives in Datacenters",
-	"authors": "Sanjoli Narang, Anup Agarwal, Venkat Arun, Manya Ghobadi",
-	"short_name": "BYOO",
-	"conf": "arXiv",
-	"year": 2026,
-	"url": "https://arxiv.org/pdf/2602.10252"
     },
     "dimwit": {
         "title": "DIMWIT: Directly Invoking Models Without Intensive Tuning",
