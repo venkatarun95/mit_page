@@ -9,7 +9,7 @@
 <section>
   <p class="lead">My research seeks to enable networked systems to support the next generation of applications. My past work has spanned internet congestion control, video streaming, privacy-preserving computation, wireless networks, and mobile systems. A common theme across these is the use of theoretical ideas to gain insights into the real-world that would have been difficult to discover otherwise. I co-lead the UT Networked Systems Lab (<a href="https://utns.cs.utexas.edu/">UTNS</a>).</p>
 
-  <div class="hire-banner">I am hiring PhD students this cycle.</div>
+  <div class="hire-banner"><b>Prospective students:</b> We are pivoting our research. See below.</div>
 </section>
 
 <h3 class="section-heading">Current Projects</h3>
@@ -33,9 +33,11 @@
     <div id="{{body_id}}" class="collapse project-body-collapse">
       <div class="card-body">
         <div>{{proj.description}}</div>
+        {% if proj.url is defined and proj.url %}
         <div class="read-more">
           <a href="{{proj.url}}">Read more &rarr;</a>
         </div>
+        {% endif %}
       </div>
     </div>
   </div>

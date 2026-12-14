@@ -1,6 +1,7 @@
 import copy
 from datetime import date, datetime
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
+from markupsafe import Markup, escape
 import os
 import subprocess
 import shutil
@@ -14,6 +15,13 @@ BLOG_CATEGORIES = [
     {"name": "Fun ideas", "slug": "fun-ideas", "description": "Small experiments and unexpected ways to look at everyday things."},
     {"name": "Humor", "slug": "humor", "description": "Pieces written mainly for amusement."},
 ]
+
+
+def hover_text(text: str, alternate: str) -> Markup:
+    """Render underlined text with a browser tooltip for the alternate text."""
+    return Markup('<span title="{}" tabindex="0" style="text-decoration: underline dotted; cursor: help;">{}</span>').format(
+        escape(alternate), escape(text)
+    )
 
 
 def prep_navigation(active: str, root_prefix: str = ""):
@@ -179,6 +187,7 @@ if __name__ == "__main__":
         undefined=StrictUndefined
         #autoescape=select_autoescape()
     )
+    env.globals["hover_text"] = hover_text
 
     latex_env = LatexEnvironment(loader=FileSystemLoader('./'))
 
@@ -202,12 +211,14 @@ if __name__ == "__main__":
 
     with open("project_descriptions.json") as project_descriptions_file:
         project_descriptions = json.load(project_descriptions_file)
-        # Render the descriptions
-        res = []
-        for proj in project_descriptions:
-            desc_template = env.from_string(project_descriptions[proj]['description'])
-            project_descriptions[proj]['description'] = desc_template.render(icite=inline_cites)
-        project_descriptions = [project_descriptions[x] for x in project_descriptions]
+        project_descriptions = [
+            project for project in project_descriptions.values()
+            if project.get("display", True)
+        ]
+        # Render the descriptions of visible projects.
+        for project in project_descriptions:
+            desc_template = env.from_string(project['description'])
+            project['description'] = desc_template.render(icite=inline_cites)
 
     with open("../index.html", "w") as outfile:
         template = env.get_template("index.html")

@@ -4,6 +4,8 @@
    paragraphs (`<p>...</p>`) are enough; headings, lists, links, block quotes,
    and other HTML can be added when useful. Do not include `<html>`, `<head>`,
    or `<body>` tags.
+   To add underlined words with text shown on hover, use
+   `{{ hover_text("visible words", "alternate text") }}` in the HTML.
 2. Add one entry to `templates/blog/posts.json` with these fields:
    - `title`: the displayed title
    - `slug`: the URL portion after `/blog/`

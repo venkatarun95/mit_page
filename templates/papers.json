@@ -43,10 +43,10 @@
 	"url": "assets/papers/syntra.pdf",
 	"exclude": false
     },
-    "symbolic_memory_abstractions": {
+    "verena": {
 	"title": "Solving Partially Observable Safety Games via Symbolic Memory Abstractions",
 	"authors": "Jia (Tony) Pan, Ziteng Wang, Venkat Arun, Kenneth L. McMillan, Isil Dillig",
-	"short_name": "Symbolic Memory Abstractions",
+	"short_name": "Verena",
 	"conf": "POPL",
 	"year": 2027,
 	"exclude": false
