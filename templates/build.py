@@ -212,7 +212,7 @@ if __name__ == "__main__":
     with open("project_descriptions.json") as project_descriptions_file:
         project_descriptions = json.load(project_descriptions_file)
         project_descriptions = [
-            project for project in project_descriptions.values()
+            dict(project, anchor=key) for key, project in project_descriptions.items()
             if project.get("display", True)
         ]
         # Render the descriptions of visible projects.
